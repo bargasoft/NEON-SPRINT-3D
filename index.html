@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Sprint 3D</title>
+  </head>
+  <body>
+    <main id="app" aria-label="Neon Sprint 3D">
+      <canvas id="game" aria-label="3D yaris sahnesi"></canvas>
+
+      <section class="hud" aria-live="polite">
+        <div class="hud__cluster hud__cluster--left">
+          <div class="metric metric--speed">
+            <span>HIZ</span>
+            <strong id="speedValue">0</strong>
+          </div>
+          <div class="barBlock">
+            <span>NITRO</span>
+            <div class="bar"><i id="nitroBar"></i></div>
+          </div>
+        </div>
+
+        <div class="hud__cluster hud__cluster--center">
+          <div class="metric">
+            <span>PUAN</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <div class="metric metric--compact">
+            <span>CARPAN</span>
+            <strong id="comboValue">x1.0</strong>
+          </div>
+        </div>
+
+        <div class="hud__cluster hud__cluster--right">
+          <div class="barBlock barBlock--damage">
+            <span>HASAR</span>
+            <div class="bar"><i id="damageBar"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="menu" class="menu">
+        <div class="menu__panel">
+          <p id="menuEyebrow" class="menu__eyebrow">ARCADE RACER</p>
+          <h1 id="menuTitle">NEON SPRINT 3D</h1>
+          <p id="menuScore" class="menu__score"></p>
+          <div class="menu__actions">
+            <button id="startButton" type="button">Basla</button>
+            <button id="restartButton" type="button">Yeniden</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="garageDock" aria-label="Garaj arac secimi">
+        <div class="garageDock__selected">
+          <span id="garageClass">S CLASS</span>
+          <strong id="garageName">Apex Vanta R</strong>
+          <p id="garageStats">Hiz 92 · Nitro 88 · Yol Tutuş 84</p>
+        </div>
+        <div class="garageDock__controls">
+          <button id="garagePrev" type="button" aria-label="Onceki arac">&lt;</button>
+          <div id="garageChips" class="garageDock__chips"></div>
+          <button id="garageNext" type="button" aria-label="Sonraki arac">&gt;</button>
+        </div>
+      </section>
+
+      <section class="touchControls" aria-label="Dokunmatik kontroller">
+        <div class="touchControls__side">
+          <button class="controlButton" data-hold="left" type="button" aria-label="Sol">&lt;</button>
+          <button class="controlButton" data-hold="right" type="button" aria-label="Sag">&gt;</button>
+        </div>
+        <div class="touchControls__side">
+          <button class="controlButton controlButton--brake" data-hold="brake" type="button" aria-label="Fren">B</button>
+          <button class="controlButton controlButton--nitro" data-hold="nitro" type="button" aria-label="Nitro">N</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

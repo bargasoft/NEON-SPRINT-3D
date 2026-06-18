@@ -1,0 +1,534 @@
+:root {
+  color-scheme: dark;
+  --ink: #eef7ff;
+  --muted: #9bb2c8;
+  --panel: rgba(9, 13, 19, 0.72);
+  --panel-strong: rgba(10, 15, 22, 0.92);
+  --line: rgba(255, 255, 255, 0.18);
+  --cyan: #25d6ff;
+  --red: #ff345b;
+  --gold: #ffd36e;
+  --green: #52f27d;
+}
+
+* {
+  box-sizing: border-box;
+  letter-spacing: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  color: var(--ink);
+  background: #070a0f;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+#app {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(30, 57, 74, 0.28), rgba(9, 10, 14, 0.18) 44%, rgba(6, 8, 10, 0.72)),
+    #070a0f;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) auto minmax(170px, 1fr);
+  gap: 12px;
+  pointer-events: none;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.is-showroom .hud {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+.hud__cluster {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.hud__cluster--center {
+  justify-content: center;
+}
+
+.hud__cluster--right {
+  justify-content: flex-end;
+}
+
+.metric,
+.barBlock {
+  min-height: 58px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+.metric {
+  min-width: 106px;
+  display: grid;
+  align-content: center;
+}
+
+.metric--speed {
+  min-width: 124px;
+}
+
+.metric--compact {
+  min-width: 88px;
+}
+
+.metric span,
+.barBlock span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.metric strong {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(20px, 3vw, 34px);
+  line-height: 0.92;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.barBlock {
+  width: min(220px, 28vw);
+  min-width: 128px;
+  display: grid;
+  align-content: center;
+}
+
+.bar {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  margin-top: 11px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.bar i {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cyan), var(--gold));
+  box-shadow: 0 0 20px rgba(37, 214, 255, 0.5);
+}
+
+.barBlock--damage .bar i {
+  background: linear-gradient(90deg, var(--green), var(--gold), var(--red));
+  box-shadow: 0 0 20px rgba(255, 52, 91, 0.35);
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  display: grid;
+  place-items: center start;
+  padding: clamp(18px, 4vw, 48px);
+  background:
+    linear-gradient(90deg, rgba(3, 7, 11, 0.72), rgba(3, 7, 11, 0.18) 48%, rgba(3, 7, 11, 0.34)),
+    linear-gradient(0deg, rgba(3, 7, 11, 0.55), rgba(3, 7, 11, 0.04) 48%);
+}
+
+.is-showroom .menu {
+  place-items: start start;
+}
+
+.menu.is-hidden {
+  display: none;
+}
+
+.menu__panel {
+  width: min(380px, calc(100vw - 36px));
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(8, 12, 18, 0.76);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+}
+
+.menu__eyebrow {
+  margin: 0 0 10px;
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.menu h1 {
+  margin: 0;
+  font-size: clamp(34px, 8vw, 64px);
+  line-height: 0.92;
+  font-weight: 950;
+}
+
+.menu__score {
+  min-height: 22px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu__actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.menu__actions button {
+  min-width: 116px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  color: #041018;
+  background: var(--cyan);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.menu__actions button + button {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid var(--line);
+}
+
+.menu__actions button:focus-visible,
+.controlButton:focus-visible,
+.garageDock button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.garageDock {
+  position: fixed;
+  left: clamp(14px, 3vw, 34px);
+  right: clamp(14px, 3vw, 34px);
+  bottom: clamp(16px, 3vw, 32px);
+  z-index: 6;
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+  align-items: end;
+  gap: 14px;
+  pointer-events: auto;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+body:not(.is-showroom) .garageDock {
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+}
+
+.garageDock__selected {
+  min-height: 92px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(7, 11, 17, 0.78);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+}
+
+.garageDock__selected span {
+  display: block;
+  color: var(--cyan);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 950;
+}
+
+.garageDock__selected strong {
+  display: block;
+  margin-top: 7px;
+  overflow-wrap: anywhere;
+  font-size: clamp(22px, 2.8vw, 34px);
+  line-height: 0.98;
+  font-weight: 950;
+}
+
+.garageDock__selected p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.garageDock__controls {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.garageDock__controls > button {
+  min-height: 64px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: rgba(9, 13, 19, 0.78);
+  backdrop-filter: blur(14px);
+  font-size: 24px;
+  font-weight: 950;
+  cursor: pointer;
+}
+
+.garageDock__chips {
+  min-width: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(132px, 1fr);
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+}
+
+.garageDock__chip {
+  position: relative;
+  min-height: 64px;
+  padding: 10px 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  color: var(--ink);
+  background: rgba(7, 11, 17, 0.74);
+  text-align: left;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+}
+
+.garageDock__chip::before {
+  content: "";
+  position: absolute;
+  inset: auto 10px 8px 10px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--accent);
+  opacity: 0.75;
+}
+
+.garageDock__chip span,
+.garageDock__chip strong {
+  position: relative;
+  display: block;
+}
+
+.garageDock__chip span {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 950;
+}
+
+.garageDock__chip strong {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.1;
+  font-weight: 950;
+}
+
+.garageDock__chip.is-active {
+  border-color: var(--accent);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 24%, transparent), rgba(7, 11, 17, 0.82)),
+    rgba(7, 11, 17, 0.82);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.touchControls {
+  position: fixed;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  z-index: 4;
+  display: none;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.touchControls__side {
+  display: flex;
+  gap: 10px;
+}
+
+.controlButton {
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: rgba(6, 10, 16, 0.74);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.3);
+  font-size: 24px;
+  font-weight: 950;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.controlButton.is-active {
+  color: #041018;
+  background: var(--cyan);
+}
+
+.controlButton--brake.is-active {
+  background: var(--gold);
+}
+
+.controlButton--nitro.is-active {
+  background: var(--red);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .touchControls {
+    display: flex;
+  }
+}
+
+@media (max-width: 760px) {
+  .hud {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hud__cluster {
+    gap: 8px;
+  }
+
+  .hud__cluster--left {
+    grid-column: 1 / -1;
+  }
+
+  .hud__cluster--center {
+    justify-content: flex-start;
+  }
+
+  .hud__cluster--right {
+    justify-content: flex-end;
+  }
+
+  .metric,
+  .barBlock {
+    min-height: 50px;
+    padding: 9px 10px;
+  }
+
+  .metric {
+    min-width: 86px;
+  }
+
+  .barBlock {
+    width: 100%;
+  }
+
+  .menu__panel {
+    padding: 20px;
+  }
+
+  .menu {
+    place-items: center stretch;
+  }
+
+  .is-showroom .menu {
+    place-items: start stretch;
+  }
+
+  .menu__actions {
+    flex-wrap: wrap;
+  }
+
+  .menu__actions button {
+    flex: 1 1 132px;
+  }
+
+  .garageDock {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .garageDock__selected {
+    min-height: 78px;
+    padding: 14px 16px;
+  }
+
+  .garageDock__controls {
+    grid-template-columns: 42px minmax(0, 1fr) 42px;
+  }
+
+  .garageDock__chips {
+    grid-auto-columns: minmax(118px, 44vw);
+  }
+}
+
+@media (max-width: 420px) {
+  .hud {
+    gap: 8px;
+  }
+
+  .metric strong {
+    font-size: 20px;
+  }
+
+  .controlButton {
+    width: 58px;
+    height: 58px;
+  }
+
+  .garageDock {
+    left: 10px;
+    right: 10px;
+    bottom: 12px;
+    gap: 10px;
+  }
+
+  .garageDock__chip strong {
+    font-size: 13px;
+  }
+}
